@@ -5,11 +5,13 @@ from aiogram.types import (
     CallbackQuery,
 )
 from service.news_service import first_lunch_handler, translate_to_ukrainian
+from service.subscribers_service import add_subscriber
 
 LATEST_NEWS = {}
 
 
 async def start_command(message: types.Message):
+    add_subscriber(message.chat.id)
     latest_new = first_lunch_handler()
     if not latest_new:
         await message.answer("Error fetching the latest news.")
